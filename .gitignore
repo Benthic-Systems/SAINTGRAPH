@@ -1,0 +1,23 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+chaldea-venv/
+
+# Scratch / temporary artifacts
+scratch/
+tmp/
+output/
+*.tmp
+*.log
+
+# Account material: credential file NAMES must never be committed
+authsave*
+adbkey*
+*.pk8
+fgo-account-staging/
+*.docx

@@ -1,0 +1,6 @@
+{
+  "serial": "127.0.0.1:5556",
+  "adb_path": "adb",
+  "output_dir": "output",
+  "consent_read_only": false
+}
