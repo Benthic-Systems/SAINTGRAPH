@@ -1,1 +1,1 @@
-# CHALDEA test package.
+# SAINTGRAPH test package.

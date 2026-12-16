@@ -1,13 +1,13 @@
-"""Trivial placeholder test for the CHALDEA skeleton."""
+"""Trivial placeholder test for the SAINTGRAPH skeleton."""
 
 import unittest
 
-import chaldea
+import saintgraph
 
 
 class TestPlaceholder(unittest.TestCase):
     def test_package_imports(self):
-        self.assertIsNotNone(chaldea)
+        self.assertIsNotNone(saintgraph)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-# CHALDEA
+# SAINTGRAPH
 
-CHALDEA - read-only FGO account sweep and optimizer-export research tool for ZEROSAIL.
+SAINTGRAPH - read-only FGO account sweep and optimizer-export research tool for ZEROSAIL.
 
 ## Status
 
@@ -9,7 +9,7 @@ being produced separately and will drive implementation.
 
 ## Hard rules
 
-- Read-only game-UI observation: CHALDEA sweeps screens, it never changes game state.
+- Read-only game-UI observation: SAINTGRAPH sweeps screens, it never changes game state.
 - Never print, cat, decode, hexdump or display credential file contents.
 - FGO roster data is server-side, so there is no local roster file to read.
 - Never enter credentials, transfer codes or payment information.
@@ -22,7 +22,7 @@ being produced separately and will drive implementation.
 ## Relationship to MEUNIERE
 
 Separate repository, no code sharing yet. MEUNIERE owns battle driving and
-detection; CHALDEA will own UI enumeration and structured export.
+detection; SAINTGRAPH will own UI enumeration and structured export.
 
 ## Gauge (restated, not moved)
 
