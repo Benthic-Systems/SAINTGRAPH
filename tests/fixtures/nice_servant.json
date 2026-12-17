@@ -1,0 +1,82 @@
+[
+ {
+  "id": 403700,
+  "name": "\u30cd\u30e2",
+  "className": "rider",
+  "rarity": 5,
+  "collectionNo": 296,
+  "extraAssets": {
+   "faces": {
+    "ascension": {
+     "1": "https://static.atlasacademy.io/JP/Faces/f_4037000.png",
+     "2": "https://static.atlasacademy.io/JP/Faces/f_4037001.png",
+     "3": "https://static.atlasacademy.io/JP/Faces/f_4037002.png",
+     "4": "https://static.atlasacademy.io/JP/Faces/f_4037003.png"
+    },
+    "costume": {
+     "403730": "https://static.atlasacademy.io/JP/Faces/f_4037300.png"
+    }
+   },
+   "charaGraph": {
+    "ascension": {
+     "1": "https://static.atlasacademy.io/JP/CharaGraph/403700/403700a@1.png",
+     "2": "https://static.atlasacademy.io/JP/CharaGraph/403700/403700a@2.png",
+     "3": "https://static.atlasacademy.io/JP/CharaGraph/403700/403700b@1.png",
+     "4": "https://static.atlasacademy.io/JP/CharaGraph/403700/403700b@2.png"
+    },
+    "costume": {
+     "403730": "https://static.atlasacademy.io/JP/CharaGraph/403730/403730a.png"
+    }
+   },
+   "commands": {
+    "ascension": {
+     "1": "https://static.atlasacademy.io/JP/Servants/Commands/403700/card_servant_1.png",
+     "2": "https://static.atlasacademy.io/JP/Servants/Commands/403700/card_servant_2.png",
+     "3": "https://static.atlasacademy.io/JP/Servants/Commands/403700/card_servant_3.png"
+    },
+    "costume": {
+     "403730": "https://static.atlasacademy.io/JP/Servants/Commands/403700/card_servant_11.png"
+    }
+   },
+   "status": {
+    "ascension": {
+     "1": "https://static.atlasacademy.io/JP/Servants/Status/403700/status_servant_1.png",
+     "2": "https://static.atlasacademy.io/JP/Servants/Status/403700/status_servant_2.png",
+     "3": "https://static.atlasacademy.io/JP/Servants/Status/403700/status_servant_3.png"
+    },
+    "costume": {
+     "403730": "https://static.atlasacademy.io/JP/Servants/Status/403700/status_servant_11.png"
+    }
+   }
+  },
+  "skills": [
+   {
+    "id": 35367,
+    "name": "\u5d50\u306e\u822a\u6d77\u8005 C++",
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00302.png"
+   },
+   {
+    "id": 760466,
+    "name": "\u4e0d\u6493\u4e0d\u5c48 B+",
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00404.png"
+   },
+   {
+    "id": 806352,
+    "name": "\u65c5\u306e\u5c0e\u304d C++",
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00305.png"
+   },
+   {
+    "id": 2555550,
+    "name": "\u6ce2\u5f71\u306e\u6f5c\u822a\u8005 A",
+    "icon": "https://static.atlasacademy.io/JP/SkillIcons/skill_00302.png"
+   }
+  ],
+  "noblePhantasms": [
+   {
+    "id": 403701,
+    "name": "\u6211\u306f\u5f81\u304f\u3001\u9e1a\u9d61\u8c9d\u306e\u5927\u885d\u89d2",
+    "icon": "https://static.atlasacademy.io/JP/Servants/Commands/403700/card_servant_np.png"
+   }
+  ]
+ }
+]

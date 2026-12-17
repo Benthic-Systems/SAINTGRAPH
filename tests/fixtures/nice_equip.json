@@ -1,0 +1,25 @@
+[
+ {
+  "id": 9300010,
+  "name": "\u661f\u306e\u738b\u51a0",
+  "className": null,
+  "rarity": 4,
+  "extraAssets": {
+   "equipFace": {
+    "equip": {
+     "9300010": "https://static.atlasacademy.io/JP/EquipFaces/f_93000100.png"
+    }
+   },
+   "faces": {
+    "equip": {
+     "9300010": "https://static.atlasacademy.io/JP/Faces/f_93000100.png"
+    }
+   },
+   "charaGraph": {
+    "equip": {
+     "9300010": "https://static.atlasacademy.io/JP/CharaGraph/9300010/9300010a.png"
+    }
+   }
+  }
+ }
+]

@@ -7,6 +7,9 @@ E:\digitalis\part2\reports\ and drive implementation:
   grid-only, portrait-first join, predeclared Phase 0 gate).
 - zerosail-saintgraph-phase0-ocr-feasibility-plan-2026-12-16.md (Phase 0 OCR
   feasibility plan; decision + test plan only, no install yet).
+- zerosail-saintgraph-atlas-asset-integration-2026-12-17.md (Atlas Academy
+  as primary asset source: verified direct downloads, coverage matrix,
+  provider/cache design; drives `saintgraph/assets/`).
 
 Phase 0 (OCR feasibility on six captured servant-detail screens) is the gate
 before any sweep. It requires an explicit, verbatim authorization before any
