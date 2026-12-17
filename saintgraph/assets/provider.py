@@ -47,25 +47,48 @@ class AtlasAssetProvider:
 
     def acquire_refs(self, refs: Iterable[AssetRef], workers: int = 8) -> List[ProviderResult]:
         refs = list(refs)
-        results: Dict[str, ProviderResult] = {}
+        # 1) cache lookup per ref (preserve per-ref identity)
         pending: List[AssetRef] = []
-        # 1) cache first
+        cached: Dict[str, Dict[str, Any]] = {}
         for ref in refs:
             rec = self.cache.lookup(ref.url)
             if rec is not None:
-                results[ref.url] = ProviderResult(
-                    state=AssetState.CACHE_HIT, entity=ref.entity, asset=ref,
-                    acquired=self._acquired_from_record(ref, rec))
+                cached[ref.url] = rec
             else:
                 pending.append(ref)
-        # 2) network for misses (deduplicated by URL inside fetch_many)
+        # 2) fetch misses once per unique URL
         fetched: Dict[str, FetchResult] = {}
         if pending:
             fetched = self.fetcher.fetch_many([r.url for r in pending], workers=workers)
-        for ref in pending:
-            results[ref.url] = self._process(ref, fetched[ref.url])
+        # 3) produce one result per input ref in original order.
+        #    Same-URL refs share one fetch/cache record but get distinct
+        #    ProviderResults attributed to their own entity/ref.
+        stored: Dict[str, ProviderResult] = {}
+        out: List[ProviderResult] = []
+        for ref in refs:
+            if ref.url in cached:
+                rec = cached[ref.url]
+                r = ProviderResult(
+                    state=AssetState.CACHE_HIT, entity=ref.entity, asset=ref,
+                    acquired=self._acquired_from_record(ref, rec))
+            elif ref.url in stored:
+                prev = stored[ref.url]
+                acquired = prev.acquired
+                if acquired is not None:
+                    acquired = AcquiredAsset(
+                        ref=ref, path=acquired.path, blob=acquired.blob,
+                        sha256=acquired.sha256, bytes=acquired.bytes, dims=acquired.dims,
+                        region=acquired.region, dataVersion=acquired.dataVersion,
+                        fetched_at=acquired.fetched_at)
+                r = ProviderResult(
+                    state=prev.state, entity=ref.entity, asset=ref,
+                    acquired=acquired, attempts=prev.attempts,
+                    error=prev.error, detail=prev.detail)
+            else:
+                r = self._process(ref, fetched[ref.url])
+                stored[ref.url] = r
+            out.append(r)
         self.cache.flush()
-        out = [results[r.url] for r in refs]
         for r in out:
             self._log_result(r)
         return out

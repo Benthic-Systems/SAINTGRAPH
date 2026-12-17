@@ -11,8 +11,38 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from typing import Callable, Dict, Iterable, Optional
+from urllib.parse import urlparse
 
 USER_AGENT = "zerosail-saintgraph-assets/1.0 (read-only static research)"
+ALLOWED_HOSTS = ("static.atlasacademy.io", "assets.atlasacademy.io")
+
+
+def url_allowed(url: str, allowed_hosts: Iterable[str] = ALLOWED_HOSTS) -> bool:
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return False
+    return parsed.scheme == "https" and parsed.hostname in set(allowed_hosts)
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Block redirects to unapproved hosts/schemes."""
+
+    def __init__(self, allowed_hosts: Iterable[str] = ALLOWED_HOSTS):
+        super().__init__()
+        self.allowed_hosts = tuple(allowed_hosts)
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not url_allowed(newurl, self.allowed_hosts):
+            raise urllib.error.HTTPError(
+                req.full_url, code,
+                f"redirect to disallowed host: {newurl}", headers, fp)
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is None and code in (301, 302, 303, 307, 308):
+            raise urllib.error.HTTPError(
+                req.full_url, code,
+                f"redirect blocked: {newurl}", headers, fp)
+        return new_req
 
 
 @dataclass
@@ -24,9 +54,16 @@ class FetchResult:
     error: str = ""
 
 
+def make_safe_opener(allowed_hosts: Iterable[str] = ALLOWED_HOSTS):
+    return urllib.request.build_opener(_SafeRedirectHandler(tuple(allowed_hosts)))
+
+
+_DEFAULT_OPENER = make_safe_opener()
+
+
 def urllib_get(url: str, timeout: float = 60.0) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with _DEFAULT_OPENER.open(req, timeout=timeout) as r:
         if r.status != 200:
             raise urllib.error.HTTPError(url, r.status, "unexpected status", r.headers, None)
         return r.read()

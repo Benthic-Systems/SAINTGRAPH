@@ -15,9 +15,8 @@ import os
 from typing import Any, Callable, Dict, Iterable, List, Optional
 from urllib.parse import urlparse
 
+from .fetch import ALLOWED_HOSTS, url_allowed
 from .models import AssetRef, AssetState, EntityRef, Resolution
-
-ALLOWED_HOSTS = ("static.atlasacademy.io", "assets.atlasacademy.io")
 
 # kind -> (default extraAssets field, export file, API endpoint)
 KIND_DEFAULTS: Dict[str, Dict[str, str]] = {
@@ -77,11 +76,8 @@ def flatten_extra_assets(block: Optional[Dict[str, Any]]) -> Dict[str, str]:
 
 
 def _url_allowed(url: str, allowed_hosts: Iterable[str]) -> bool:
-    try:
-        parsed = urlparse(url)
-    except ValueError:
-        return False
-    return parsed.scheme == "https" and parsed.hostname in set(allowed_hosts)
+    """Compatibility wrapper; canonical check lives in saintgraph.assets.fetch."""
+    return url_allowed(url, allowed_hosts)
 
 
 class AtlasSource(AssetSource):

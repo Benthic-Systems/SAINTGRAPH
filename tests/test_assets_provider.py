@@ -5,7 +5,7 @@ import unittest
 
 from saintgraph.assets.cache import AssetCache
 from saintgraph.assets.fetch import Fetcher
-from saintgraph.assets.models import AssetState, EntityRef
+from saintgraph.assets.models import AssetRef, AssetState, EntityRef
 from saintgraph.assets.provider import AtlasAssetProvider
 from saintgraph.assets.sources import AtlasSource, flatten_extra_assets
 import json
@@ -136,6 +136,37 @@ class TestProvider(ProviderTestBase):
             lines = [json.loads(line) for line in f]
         self.assertEqual(len(lines), len(self.face_urls))
         self.assertTrue(all(line["state"] in ("OK", "CACHE_HIT") for line in lines))
+
+    def test_duplicate_url_refs_get_distinct_attributed_results(self):
+        shared_url = "https://static.atlasacademy.io/JP/Faces/f_shared.png"
+        body = make_png(16, 16)
+        transport = FakeTransport({shared_url: body})
+        p = self.make_provider(transport)
+        refs = [
+            AssetRef(entity=EntityRef("servant", 100100, "faces"), field="faces",
+                     variant="ascension:1", url=shared_url),
+            AssetRef(entity=EntityRef("equip", 200200, "equipFace"), field="equipFace",
+                     variant="equip:200200", url=shared_url),
+        ]
+        results = p.acquire_refs(refs, workers=2)
+        # one result per input ref, original order preserved
+        self.assertEqual(len(results), 2)
+        self.assertEqual([r.asset for r in results], refs)
+        # network fetch deduped by URL
+        self.assertEqual(transport.calls, [shared_url])
+        # each result attributed to its own entity/ref
+        self.assertEqual(results[0].entity, EntityRef("servant", 100100, "faces"))
+        self.assertEqual(results[0].asset, refs[0])
+        self.assertEqual(results[1].entity, EntityRef("equip", 200200, "equipFace"))
+        self.assertEqual(results[1].asset, refs[1])
+        # both OK, same content, no cross-attribution inside acquired
+        self.assertTrue(all(r.ok for r in results))
+        self.assertEqual(results[0].acquired.sha256, results[1].acquired.sha256)
+        self.assertEqual(results[0].acquired.ref, refs[0])
+        self.assertEqual(results[1].acquired.ref, refs[1])
+        # one blob/index entry for the shared URL
+        self.assertEqual(len(os.listdir(p.cache.blob_dir)), 1)
+        self.assertEqual(len(p.cache.index), 1)
 
 
 class TestFetcher(ProviderTestBase):
