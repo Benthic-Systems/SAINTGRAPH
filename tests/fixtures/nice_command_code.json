@@ -1,0 +1,19 @@
+[
+ {
+  "id": 8400010,
+  "name": "\u30b3\u30fc\u30c9\uff1a\u30e2\u30fc\u30bf\u30eb",
+  "rarity": 1,
+  "extraAssets": {
+   "faces": {
+    "cc": {
+     "8400010": "https://static.atlasacademy.io/JP/CommandCodes/c_8400010.png"
+    }
+   },
+   "charaGraph": {
+    "cc": {
+     "8400010": "https://static.atlasacademy.io/JP/CommandGraph/8400010a.png"
+    }
+   }
+  }
+ }
+]

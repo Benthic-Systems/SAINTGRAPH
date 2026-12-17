@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1,
+  "name": "\u9b54\u8853\u793c\u88c5\uff65\u30ab\u30eb\u30c7\u30a2",
+  "extraAssets": {
+   "masterFace": {
+    "male": "https://static.atlasacademy.io/JP/MasterFace/equip00001.png",
+    "female": "https://static.atlasacademy.io/JP/MasterFace/equip00002.png"
+   },
+   "masterFigure": {
+    "male": "https://static.atlasacademy.io/JP/MasterFigure/equip00001.png",
+    "female": "https://static.atlasacademy.io/JP/MasterFigure/equip00002.png"
+   },
+   "item": {
+    "male": "https://static.atlasacademy.io/JP/Items/masterequip00001.png",
+    "female": "https://static.atlasacademy.io/JP/Items/masterequip00002.png"
+   }
+  }
+ }
+]

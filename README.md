@@ -4,8 +4,10 @@ SAINTGRAPH - read-only FGO account sweep and optimizer-export research tool for 
 
 ## Status
 
-SCOPE PENDING, NO IMPLEMENTATION, NO LIVE TESTING. The design report is
-being produced separately and will drive implementation.
+EARLY SCAFFOLD. The Atlas Academy asset provider is implemented
+(`saintgraph/assets/`, offline-tested against saved real responses); account
+sweep, screen detection and identity join have no implementation yet. No live
+testing of the scan pipeline has been done.
 
 ## Hard rules
 
@@ -18,6 +20,40 @@ being produced separately and will drive implementation.
   every tap is logged and screenshot-verified; park on anything unknown.
 - Never run inside a measured capture window.
 - D-2 combined-instrument validation still gates any capture.
+
+## Asset provider (scaffold)
+
+Atlas Academy is the primary asset source for the tested categories. The
+provider resolves asset URLs from saved nice-export data (no guessed URL
+patterns), downloads with bounded retries, validates PNG bytes (magic/IHDR,
+size, SHA-256), stores blobs content-addressed under a local cache, and writes
+a JSONL provenance manifest.
+
+CLI:
+
+- `assets resolve`: offline resolution only, using local Atlas Academy exports (no network/download).
+- `assets fetch`: resolves from local exports, then performs network downloads, validates PNGs, stores blobs in the local cache, and writes a JSONL provenance manifest.
+- `assets verify`: locally re-hashes cached assets (no network/download).
+
+```bash
+python -m saintgraph.cli assets resolve --export-dir <exports> --entities want.json
+python -m saintgraph.cli assets fetch --export-dir <exports> --entities want.json \
+    --cache .asset-cache --manifest manifest.jsonl --workers 8
+python -m saintgraph.cli assets verify --cache .asset-cache
+```
+
+Exit policy: `fetch` exits nonzero on download/validation/size/hash failures
+and on missing requested assets by default. Use `--allow-missing` only for
+intentional incomplete acquisition (missing states are still recorded in the
+manifest). `resolve` exits nonzero on missing/failure states unless
+`--allow-missing` is given. `verify` exits nonzero if any cached blob is
+missing or hash-mismatched.
+
+Cache integrity limitation: cache lookup is existence+size based for speed;
+same-size corruption can be served as a cache hit until re-hashed. Treat
+acquisition as validated only after an explicit `assets verify` pass over the
+cache (and review manifest failure/missing states). This does not promote
+SAINTGRAPH Phase 0 (FAIL A1 / STOP).
 
 ## Relationship to MEUNIERE
 
