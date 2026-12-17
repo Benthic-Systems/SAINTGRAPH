@@ -68,5 +68,31 @@ class TestSafeRedirectHandler(unittest.TestCase):
         self.assertEqual(calls, ["https://static.atlasacademy.io/x.png"])
 
 
+class TestUrllibGetInitialUrlValidation(unittest.TestCase):
+    def test_rejects_http_initial_url(self):
+        from saintgraph.assets.fetch import urllib_get
+        with self.assertRaises(ValueError) as ctx:
+            urllib_get("http://static.atlasacademy.io/JP/Faces/f_1.png")
+        self.assertIn("disallowed URL host/scheme", str(ctx.exception))
+
+    def test_rejects_unapproved_host_initial_url(self):
+        from saintgraph.assets.fetch import urllib_get
+        with self.assertRaises(ValueError) as ctx:
+            urllib_get("https://evil.example.com/JP/Faces/f_1.png")
+        self.assertIn("disallowed URL host/scheme", str(ctx.exception))
+
+    def test_rejects_non_url_initial(self):
+        from saintgraph.assets.fetch import urllib_get
+        with self.assertRaises(ValueError):
+            urllib_get("not a url")
+
+    def test_fetcher_records_rejected_initial_url(self):
+        from saintgraph.assets.fetch import urllib_get
+        fetcher = Fetcher(transport=urllib_get, retries=1, backoff_s=0.0, sleep=lambda s: None)
+        res = fetcher.fetch("https://evil.example.com/x.png")
+        self.assertFalse(res.ok)
+        self.assertIn("disallowed URL host/scheme", res.error)
+
+
 if __name__ == "__main__":
     unittest.main()

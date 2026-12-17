@@ -62,6 +62,8 @@ _DEFAULT_OPENER = make_safe_opener()
 
 
 def urllib_get(url: str, timeout: float = 60.0) -> bytes:
+    if not url_allowed(url):
+        raise ValueError(f"disallowed URL host/scheme: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with _DEFAULT_OPENER.open(req, timeout=timeout) as r:
         if r.status != 200:
