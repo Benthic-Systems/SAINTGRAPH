@@ -29,7 +29,11 @@ patterns), downloads with bounded retries, validates PNG bytes (magic/IHDR,
 size, SHA-256), stores blobs content-addressed under a local cache, and writes
 a JSONL provenance manifest.
 
-CLI (offline resolution/fetch against local exports):
+CLI:
+
+- `assets resolve`: offline resolution only, using local Atlas Academy exports (no network/download).
+- `assets fetch`: resolves from local exports, then performs network downloads, validates PNGs, stores blobs in the local cache, and writes a JSONL provenance manifest.
+- `assets verify`: locally re-hashes cached assets (no network/download).
 
 ```bash
 python -m saintgraph.cli assets resolve --export-dir <exports> --entities want.json
