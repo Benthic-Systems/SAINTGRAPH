@@ -17,6 +17,10 @@ face to in-game portrait equivalence unproven (G-C), ID system unresolved
 [HOLMES repository](https://github.com/Benthic-Systems/HOLMES) Phase 2
 integration contract (section 3) records the A1-A6 detail.
 
+## Getting started
+
+Read the [hard rules](#hard-rules) and [asset provider status](#asset-provider-scaffold) before working with the scaffold.
+
 ## Hard rules
 
 - Read-only game-UI observation: SAINTGRAPH sweeps screens, it never changes game state.
@@ -67,6 +71,11 @@ SAINTGRAPH Phase 0 (FAIL A1 / STOP).
 
 Separate repository, no code sharing yet. MEUNIERE owns battle driving and
 detection; SAINTGRAPH will own UI enumeration and structured export.
+
+## Documentation
+
+- [Research documentation](docs/)
+- [Asset provider](#asset-provider-scaffold) · [Hard rules](#hard-rules)
 
 ## Gauge (restated, not moved)
 
