@@ -9,6 +9,14 @@ EARLY SCAFFOLD. The Atlas Academy asset provider is implemented
 sweep, screen detection and identity join have no implementation yet. No live
 testing of the scan pipeline has been done.
 
+The identity gate (Phase 0) is **FAIL (A1) / STOP**: 3 of 6 identities were
+accepted under the predeclared margin rule and 3 parked fail-closed. Recorded
+open items: rarity unreadable (A3), no real grid fixture (A4/A6, G-F), Atlas
+face to in-game portrait equivalence unproven (G-C), ID system unresolved
+(G-H), and a separate deferred CE Phase 0. The
+[HOLMES repository](https://github.com/Benthic-Systems/HOLMES) Phase 2
+integration contract (section 3) records the A1-A6 detail.
+
 ## Hard rules
 
 - Read-only game-UI observation: SAINTGRAPH sweeps screens, it never changes game state.
