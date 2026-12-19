@@ -1,5 +1,5 @@
 Design pending: the scoping reports live under
-E:\digitalis\part2\reports\ and drive implementation:
+<workspace>\reports\ and drive implementation:
 
 - zerosail-account-sweep-scope-2026-12-16.md (account-sweep scope; CONDITIONAL
   verdict: architecture sound, not possible with the current stack).
